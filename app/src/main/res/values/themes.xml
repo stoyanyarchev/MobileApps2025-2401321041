@@ -1,0 +1,16 @@
+<resources>
+    <style name="Theme.LiftLog" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#326B44</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#D4EDC8</item>
+        <item name="colorOnPrimaryContainer">#142B19</item>
+        <item name="colorSecondaryContainer">#E4EAD9</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">#F6F7F2</item>
+        <item name="android:colorAccent">#326B44</item>
+        <item name="android:windowBackground">#F6F7F2</item>
+        <item name="colorSurface">#F6F7F2</item>
+    </style>
+</resources>

@@ -1,0 +1,85 @@
+plugins {
+    id 'com.android.application'
+    id 'jacoco'
+    id 'checkstyle'
+}
+
+def releaseSecrets = new Properties()
+def secretsFile = rootProject.file('signing.properties')
+if (secretsFile.exists()) { secretsFile.withInputStream { releaseSecrets.load(it) } }
+
+android {
+    namespace 'bg.liftlog'
+    compileSdk 37
+    defaultConfig {
+        applicationId 'bg.liftlog'
+        minSdk 24
+        targetSdk 37
+        versionCode 1
+        versionName '1.0'
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+        javaCompileOptions { annotationProcessorOptions { arguments += ['room.schemaLocation': "$projectDir/schemas".toString()] } }
+    }
+    signingConfigs {
+        release {
+            storeFile file(System.getenv('LIFTLOG_KEYSTORE') ?: releaseSecrets.getProperty('storeFile', '../../../work/liftlog-release.jks'))
+            storePassword System.getenv('LIFTLOG_STORE_PASSWORD') ?: releaseSecrets.getProperty('storePassword', '')
+            keyAlias 'liftlog'
+            keyPassword System.getenv('LIFTLOG_KEY_PASSWORD') ?: releaseSecrets.getProperty('keyPassword', '')
+        }
+    }
+    buildTypes {
+        debug { enableUnitTestCoverage true }
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled false
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    testOptions { unitTests.returnDefaultValues = true }
+    lint { abortOnError true; checkReleaseBuilds true }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.1'
+    implementation 'com.google.android.material:material:1.13.0'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-savedstate:2.9.4'
+    implementation 'androidx.lifecycle:lifecycle-livedata:2.9.4'
+    implementation 'androidx.room:room-runtime:2.8.4'
+    annotationProcessor 'androidx.room:room-compiler:2.8.4'
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.3.0'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.7.0'
+    androidTestImplementation 'androidx.test:rules:1.7.0'
+}
+
+// Use a consistent compiler JDK regardless of the Android Studio runtime.
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+checkstyle { toolVersion = '10.21.4'; configFile = rootProject.file('config/checkstyle.xml') }
+tasks.register('checkstyleJava', Checkstyle) {
+    source 'src/main/java'
+    include '**/*.java'
+    classpath = files()
+}
+jacoco { toolVersion = '0.8.14' }
+tasks.register('logicCoverage', JacocoReport) {
+    dependsOn 'testDebugUnitTest'
+    executionData layout.buildDirectory.file('outputs/unit_test_code_coverage/debugUnitTest/testDebugUnitTest.exec')
+    classDirectories.setFrom(fileTree(layout.buildDirectory.dir('intermediates/javac/debug')) { include '**/domain/*.class' })
+    sourceDirectories.setFrom(files('src/main/java'))
+    reports { xml.required = true; html.required = true }
+}
+tasks.register('verifyLogicCoverage', JacocoCoverageVerification) {
+    dependsOn 'logicCoverage'
+    executionData layout.buildDirectory.file('outputs/unit_test_code_coverage/debugUnitTest/testDebugUnitTest.exec')
+    classDirectories.setFrom(fileTree(layout.buildDirectory.dir('intermediates/javac/debug')) { include '**/domain/*.class' })
+    violationRules { rule { limit { counter = 'LINE'; minimum = 0.15 } } }
+}

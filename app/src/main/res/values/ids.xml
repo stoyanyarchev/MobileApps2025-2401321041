@@ -1,0 +1,9 @@
+<resources>
+    <item name="name_input" type="id"/>
+    <item name="weight_input" type="id"/>
+    <item name="reps_input" type="id"/>
+    <item name="fragment_host" type="id"/>
+    <item name="nav_plans" type="id"/>
+    <item name="nav_history" type="id"/>
+    <item name="nav_progress" type="id"/>
+</resources>
