@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<checkstyle version="10.21.4">
+<file name="app\src\main\java\bg\liftlog\data\Exercise.java">
+</file>
+<file name="app\src\main\java\bg\liftlog\data\LiftDatabase.java">
+</file>
+<file name="app\src\main\java\bg\liftlog\data\Plan.java">
+</file>
+<file name="app\src\main\java\bg\liftlog\data\SetEntry.java">
+</file>
+<file name="app\src\main\java\bg\liftlog\data\TrainingRepository.java">
+</file>
+<file name="app\src\main\java\bg\liftlog\data\Workout.java">
+</file>
+<file name="app\src\main\java\bg\liftlog\data\WorkoutDao.java">
+</file>
+<file name="app\src\main\java\bg\liftlog\domain\TrainingRules.java">
+</file>
+<file name="app\src\main\java\bg\liftlog\domain\TrainingStats.java">
+</file>
+<file name="app\src\main\java\bg\liftlog\LiftLogApp.java">
+</file>
+<file name="app\src\main\java\bg\liftlog\ui\BaseActivity.java">
+</file>
+<file name="app\src\main\java\bg\liftlog\ui\HomeFragment.java">
+</file>
+<file name="app\src\main\java\bg\liftlog\ui\MainActivity.java">
+</file>
+<file name="app\src\main\java\bg\liftlog\ui\ProgressChart.java">
+</file>
+<file name="app\src\main\java\bg\liftlog\ui\TrainingViewModel.java">
+</file>
+<file name="app\src\main\java\bg\liftlog\ui\Ui.java">
+</file>
+<file name="app\src\main\java\bg\liftlog\ui\WorkoutActivity.java">
+</file>
+</checkstyle>

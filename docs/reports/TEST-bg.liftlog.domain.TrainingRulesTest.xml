@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="bg.liftlog.domain.TrainingRulesTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-11-30T06:32:48.691Z" hostname="MHL_KOKOS" time="0.028">
+  <properties/>
+  <testcase name="timerRoundsUpAndNeverBecomesNegative" classname="bg.liftlog.domain.TrainingRulesTest" time="0.008"/>
+  <testcase name="formatOmitsRedundantDecimal" classname="bg.liftlog.domain.TrainingRulesTest" time="0.004"/>
+  <testcase name="invalidWeightsAreRejected" classname="bg.liftlog.domain.TrainingRulesTest" time="0.002"/>
+  <testcase name="invalidNamesAreRejected" classname="bg.liftlog.domain.TrainingRulesTest" time="0.002"/>
+  <testcase name="invalidRepetitionsAreRejected" classname="bg.liftlog.domain.TrainingRulesTest" time="0.001"/>
+  <testcase name="weightsAcceptBothDecimalSeparatorsAndBoundaries" classname="bg.liftlog.domain.TrainingRulesTest" time="0.0"/>
+  <testcase name="repetitionsAcceptBoundaries" classname="bg.liftlog.domain.TrainingRulesTest" time="0.0"/>
+  <testcase name="namesTrimAndCollapseWhitespace" classname="bg.liftlog.domain.TrainingRulesTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
